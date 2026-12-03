@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Table d'Or</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#120a0d;--card:#1c1015;--wine:#7a1f3d;--gold:#c9a45c;--ivory:#f6efe4;--mut:#b8a99a}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Tajawal,Tahoma,sans-serif;background:var(--bg);color:var(--ivory);line-height:1.7}
+button{font:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:12px 18px;background:rgba(18,10,13,.92);backdrop-filter:blur(10px);border-bottom:1px solid #35212a}
+.logo{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:1.6rem;color:var(--gold);letter-spacing:.06em;margin-inline-end:auto}
+nav a{margin:0 10px;color:var(--mut);font-weight:700}
+header select,.hbtn{background:#241720;color:var(--ivory);border:1px solid #4a3340;border-radius:10px;padding:7px 12px;position:relative}
+.badge{position:absolute;top:-8px;inset-inline-end:-8px;background:var(--wine);color:#fff;border-radius:50%;min-width:22px;height:22px;font-size:.8rem;display:flex;align-items:center;justify-content:center}
+/* لتضع صورة حقيقية: بدّل radial-gradient بـ url('images/hero.jpg') center/cover */
+.hero{min-height:88vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 20px;background:linear-gradient(rgba(18,10,13,.55),rgba(18,10,13,.92)),radial-gradient(circle at 70% 20%,var(--wine),var(--bg) 70%)}
+.hero small{color:var(--gold);letter-spacing:.4em;font-weight:700}
+.hero h1{font-family:'Cormorant Garamond',Tajawal,serif;font-size:clamp(2.8rem,10vw,5.4rem);line-height:1.1;margin:12px 0}
+.hero p{max-width:540px;color:var(--mut);margin-bottom:28px;font-size:1.1rem}
+.btn{display:inline-block;border:1px solid var(--gold);background:var(--gold);color:#1a1205;padding:12px 28px;border-radius:4px;font-weight:800;margin:5px}
+.btn.out{background:none;color:var(--gold)}
+section{max-width:1000px;margin:auto;padding:60px 18px}
+h2{font-family:'Cormorant Garamond',Tajawal,serif;font-size:2.2rem;color:var(--gold);text-align:center;margin-bottom:6px}
+h2::after{content:"";display:block;width:60px;height:2px;background:var(--wine);margin:10px auto 26px}
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:24px}
+.tab{background:none;color:var(--ivory);border:1px solid #4a3340;border-radius:30px;padding:8px 20px;font-weight:700}
+.tab.on{background:var(--gold);color:#1a1205;border-color:var(--gold)}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.dish{background:var(--card);border:1px solid #35212a;border-radius:10px;padding:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.dish h3{font-size:1.1rem}
+.price{color:var(--gold);font-weight:800}
+.ctl{display:flex;align-items:center;gap:8px}
+.ctl button.s{width:30px;height:30px;border-radius:50%;border:1px solid var(--gold);background:none;color:var(--gold);font-size:1.1rem}
+.ctl span{min-width:22px;text-align:center;font-weight:800}
+.ctl .btn{margin:0;padding:7px 16px}
+.box{background:var(--card);border:1px solid #35212a;border-radius:12px;padding:20px;margin-bottom:16px}
+.line{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #35212a}
+.line b{margin-inline-end:auto}
+.sum{display:flex;justify-content:space-between;padding:4px 0}
+.tot{font-size:1.25rem;font-weight:800;color:var(--gold);border-top:1px dashed #4a3340;margin-top:6px;padding-top:8px}
+label{display:block;font-weight:700;margin:10px 0 4px}
+input,select.f,textarea{width:100%;padding:12px;border-radius:6px;border:1px solid #4a3340;background:#120a0d;color:var(--ivory);font:inherit}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.msg{color:#ff8a8a;min-height:1.6em;font-weight:700;margin-top:8px}
+.contact{text-align:center}
+.contact iframe{width:100%;height:280px;border:0;border-radius:12px;margin-top:20px}
+footer{text-align:center;color:var(--mut);padding:26px;border-top:1px solid #35212a}
+.fwa{position:fixed;bottom:18px;inset-inline-start:18px;background:#1fa855;color:#fff;padding:12px 20px;border-radius:40px;font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.4);z-index:15}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--gold);color:#1a1205;padding:10px 22px;border-radius:30px;font-weight:800;z-index:60}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(max-width:640px){nav{display:none}.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">La Table d'Or</div>
+  <nav><a href="#menu" data-t="nav1"></a><a href="#book" data-t="nav2"></a><a href="#contact" data-t="nav3"></a></nav>
+  <select id="lang" onchange="setLang(this.value)"><option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option></select>
+  <a class="hbtn" href="#order">🛒<span class="badge" id="badge">0</span></a>
+</header>
+
+<div class="hero">
+  <small>RESTAURANT</small>
+  <h1>La Table d'Or</h1>
+  <p data-t="hero2"></p>
+  <div><a class="btn" href="#book" data-t="b1"></a><a class="btn out" href="#menu" data-t="b2"></a></div>
+</div>
+
+<section id="menu">
+  <h2 data-t="menu"></h2>
+  <div class="tabs" id="tabs"></div>
+  <div class="menu" id="dishes"></div>
+</section>
+
+<section id="order">
+  <h2 data-t="order"></h2>
+  <div class="box" id="lines"></div>
+  <div class="box">
+    <label data-t="zone"></label>
+    <select class="f" id="zone" onchange="renderCart()"></select>
+    <div class="sum" style="margin-top:12px"><span data-t="items"></span><span id="sSub"></span></div>
+    <div class="sum"><span data-t="delivery"></span><span id="sShip"></span></div>
+    <div class="sum tot"><span data-t="total"></span><span id="sTot"></span></div>
+  </div>
+  <div class="box">
+    <label data-t="name"></label><input id="oName" autocomplete="name">
+    <label data-t="phone"></label><input id="oPhone" type="tel" inputmode="numeric" placeholder="0661 00 00 00">
+    <label data-t="addr"></label><input id="oAddr" autocomplete="street-address">
+  </div>
+  <button class="btn" style="width:100%;font-size:1.05rem" onclick="sendOrder()" data-t="send"></button>
+  <div class="msg" id="oMsg"></div>
+</section>
+
+<section id="book">
+  <h2 data-t="book"></h2>
+  <div class="box">
+    <div class="two">
+      <div><label data-t="name"></label><input id="bName"></div>
+      <div><label data-t="phone"></label><input id="bPhone" type="tel" inputmode="numeric"></div>
+      <div><label data-t="date"></label><input id="bDate" type="date"></div>
+      <div><label data-t="time"></label><input id="bTime" type="time" value="20:00"></div>
+    </div>
+    <label data-t="guests"></label>
+    <div class="ctl" style="justify-content:center"><button class="s" onclick="gChg(-1)">−</button><span id="gN">2</span><button class="s" onclick="gChg(1)">+</button></div>
+    <label data-t="notes"></label><textarea id="bNotes" rows="2"></textarea>
+  </div>
+  <button class="btn" style="width:100%;font-size:1.05rem" onclick="sendBook()" data-t="bsend"></button>
+  <div class="msg" id="bMsg"></div>
+</section>
+
+<section class="contact" id="contact">
+  <h2 data-t="contact"></h2>
+  <p data-t="hours"></p>
+  <a class="btn" id="callBtn" data-t="call"></a>
+  <!-- الخريطة: Google Maps ← مشاركة ← تضمين خريطة، وبدّل سطر iframe كامل -->
+  <iframe src="https://www.google.com/maps?q=Algiers&output=embed" loading="lazy" title="map"></iframe>
+</section>
+
+<footer>© 2026 La Table d'Or</footer>
+<a class="fwa" id="waBtn">WhatsApp</a>
+
+<script>
+// ===== الإعدادات =====
+const NUMBER="213661000000"; // رقم المطعم: 213 ثم الرقم بدون الصفر
+
+const T={
+ar:{nav1:"القائمة",nav2:"الحجز",nav3:"اتصل بنا",hero2:"نكهات أصيلة في أجواء راقية. احجز طاولتك أو اطلب إلى باب بيتك.",b1:"احجز طاولة",b2:"القائمة",menu:"قائمة الطعام",add:"أضف",order:"اطلب للمنزل",empty:"السلة فارغة، اختر أطباقك من القائمة",items:"الأطباق",zone:"منطقة التوصيل",pick:"— اختر المنطقة —",delivery:"التوصيل",total:"المجموع",name:"الاسم",phone:"رقم الهاتف",addr:"العنوان",send:"تأكيد الطلب",book:"احجز طاولتك",date:"التاريخ",time:"الساعة",guests:"عدد الأشخاص",notes:"ملاحظات (اختياري)",bsend:"تأكيد الحجز",contact:"اتصل بنا",hours:"نفتح كل يوم من 11:00 صباحاً إلى 11:30 ليلاً",call:"اتصل بنا",fill:"عمّر كل الخانات",bad:"رقم الهاتف غير صحيح",pickz:"اختر منطقة التوصيل",added:"تمت الإضافة ✓"},
+fr:{nav1:"Menu",nav2:"Réservation",nav3:"Contact",hero2:"Saveurs authentiques dans un cadre raffiné. Réservez ou commandez à domicile.",b1:"Réserver",b2:"Le menu",menu:"Notre menu",add:"Ajouter",order:"Commander à domicile",empty:"Panier vide, choisissez vos plats",items:"Plats",zone:"Zone de livraison",pick:"— Choisir la zone —",delivery:"Livraison",total:"Total",name:"Nom",phone:"Téléphone",addr:"Adresse",send:"Confirmer la commande",book:"Réserver une table",date:"Date",time:"Heure",guests:"Nombre de personnes",notes:"Remarques (optionnel)",bsend:"Confirmer la réservation",contact:"Contact",hours:"Ouvert tous les jours de 11h00 à 23h30",call:"Appeler",fill:"Remplissez tous les champs",bad:"Numéro invalide",pickz:"Choisissez la zone",added:"Ajouté ✓"},
+en:{nav1:"Menu",nav2:"Booking",nav3:"Contact",hero2:"Authentic flavours in an elegant setting. Book a table or order to your door.",b1:"Book a table",b2:"View menu",menu:"Our menu",add:"Add",order:"Home delivery",empty:"Your cart is empty, pick dishes from the menu",items:"Dishes",zone:"Delivery zone",pick:"— Choose zone —",delivery:"Delivery",total:"Total",name:"Name",phone:"Phone",addr:"Address",send:"Confirm order",book:"Book your table",date:"Date",time:"Time",guests:"Guests",notes:"Notes (optional)",bsend:"Confirm booking",contact:"Contact",hours:"Open daily from 11:00 AM to 11:30 PM",call:"Call us",fill:"Fill in all fields",bad:"Invalid phone number",pickz:"Choose a delivery zone",added:"Added ✓"}
+};
+
+// القائمة: [عربي, فرنسي, إنجليزي, السعر بالدينار]
+const MENU=[
+{n:["المقبلات","Entrées","Starters"],i:[["شوربة فريك","Chorba frik","Frik soup",600],["بوراك","Bourek","Bourek",500],["سلطة مشكلة","Salade composée","Mixed salad",700],["كالنتيكا","Calentita","Calentita",450]]},
+{n:["الأطباق الرئيسية","Plats","Mains"],i:[["كسكسي ملكي","Couscous royal","Royal couscous",2200],["طاجين الزيتون","Tajine aux olives","Olive tagine",1800],["دولمة","Dolma","Dolma",1600],["رشتة","Rechta","Rechta",1500]]},
+{n:["المشاوي","Grillades","Grills"],i:[["مشاوي مشكلة","Grillades mixtes","Mixed grill",3200],["ستيك أنتريكوت","Entrecôte","Ribeye steak",3800],["بروشيت دجاج","Brochettes de poulet","Chicken skewers",1700],["كباب","Kebab","Kebab",1900]]},
+{n:["حلويات ومشروبات","Desserts & boissons","Sweets & drinks"],i:[["قلب اللوز","Qalb el louz","Qalb el louz",600],["مقروط","Makroud","Makroud",400],["شاي بالنعناع","Thé à la menthe","Mint tea",300],["عصير طبيعي","Jus frais","Fresh juice",500]]}
+];
+// مناطق التوصيل (أمثلة): [عربي, فرنسي, إنجليزي, السعر]
+const ZONES=[["وسط المدينة","Centre-ville","City centre",200],["الضواحي","Banlieue","Suburbs",400],["خارج المدينة","Hors ville","Outside city",700]];
+// ====================
+
+const $=id=>document.getElementById(id);
+let lang="ar";try{lang=localStorage.getItem("lang")||"ar"}catch(e){}
+let cat=0,cart={},q={},guests=2;
+const t=k=>T[lang][k];
+const L=a=>a[{ar:0,fr:1,en:2}[lang]];
+const money=n=>n+" "+(lang=="ar"?"دج":"DA");
+const okPhone=p=>/^0[567]\d{8}$/.test(p.replace(/\s/g,""));
+function toast(m){const e=document.createElement("div");e.className="toast";e.textContent=m;document.body.appendChild(e);setTimeout(()=>e.remove(),1500)}
+
+function setLang(l){lang=l;try{localStorage.setItem("lang",l)}catch(e){}render()}
+function render(){
+  document.documentElement.lang=lang;
+  document.documentElement.dir=lang=="ar"?"rtl":"ltr";
+  $("lang").value=lang;
+  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
+  $("gN").textContent=guests;
+  renderTabs();renderMenu();renderCart();
+}
+
+// القائمة
+function renderTabs(){$("tabs").innerHTML=MENU.map((c,i)=>`<button class="tab ${i==cat?"on":""}" onclick="setCat(${i})">${L(c.n)}</button>`).join("")}
+function setCat(i){cat=i;renderTabs();renderMenu()}
+function renderMenu(){
+  $("dishes").innerHTML=MENU[cat].i.map((it,j)=>{
+    const k=cat+"-"+j,n=q[k]||1;
+    return `<div class="dish"><div><h3>${L(it)}</h3><span class="price">${money(it[3])}</span></div><div class="ctl"><button class="s" onclick="chg('${k}',-1)">−</button><span>${n}</span><button class="s" onclick="chg('${k}',1)">+</button><button class="btn" onclick="add('${k}')">${t("add")}</button></div></div>`;
+  }).join("");
+}
+function chg(k,d){q[k]=Math.max(1,Math.min(20,(q[k]||1)+d));renderMenu()}
+function add(k){cart[k]=(cart[k]||0)+(q[k]||1);q[k]=1;renderMenu();renderCart();toast(t("added"))}
+
+// السلة
+function cq(k,d){cart[k]+=d;if(cart[k]<=0)delete cart[k];renderCart()}
+function renderCart(){
+  const keys=Object.keys(cart);
+  $("lines").innerHTML=keys.length?keys.map(k=>{
+    const [c,j]=k.split("-"),it=MENU[c].i[j];
+    return `<div class="line"><b>${L(it)}</b><div class="ctl"><button class="s" onclick="cq('${k}',-1)">−</button><span>${cart[k]}</span><button class="s" onclick="cq('${k}',1)">+</button></div><span class="price">${money(it[3]*cart[k])}</span></div>`;
+  }).join(""):`<p style="text-align:center;color:var(--mut)">${t("empty")}</p>`;
+  const sub=keys.reduce((s,k)=>{const [c,j]=k.split("-");return s+MENU[c].i[j][3]*cart[k]},0);
+  const v=$("zone").value;
+  $("zone").innerHTML=`<option value="">${t("pick")}</option>`+ZONES.map((z,i)=>`<option value="${i}">${L(z)} (${money(z[3])})</option>`).join("");
+  $("zone").value=v;
+  const z=ZONES[$("zone").value],ship=z&&keys.length?z[3]:0;
+  $("sSub").textContent=money(sub);
+  $("sShip").textContent=z?money(ship):"—";
+  $("sTot").textContent=money(sub+ship);
+  $("badge").textContent=keys.reduce((s,k)=>s+cart[k],0);
+}
+
+// الطلب للمنزل: يُرسل لواتساب المطعم
+function sendOrder(){
+  const keys=Object.keys(cart),z=ZONES[$("zone").value],n=$("oName").value.trim(),p=$("oPhone").value,a=$("oAddr").value.trim(),m=$("oMsg");
+  if(!keys.length){m.textContent=t("empty");return}
+  if(!z){m.textContent=t("pickz");return}
+  if(!n||!a){m.textContent=t("fill");return}
+  if(!okPhone(p)){m.textContent=t("bad");return}
+  let sub=0,txt="طلب توصيل جديد 🍽️\n";
+  keys.forEach(k=>{const [c,j]=k.split("-"),it=MENU[c].i[j];sub+=it[3]*cart[k];txt+="- "+it[0]+" × "+cart[k]+" = "+it[3]*cart[k]+" دج\n"});
+  txt+="\nالتوصيل ("+z[0]+"): "+z[3]+" دج\nالمجموع: "+(sub+z[3])+" دج\n\nالاسم: "+n+"\nالهاتف: "+p+"\nالعنوان: "+a;
+  cart={};renderCart();
+  location.href="https://wa.me/"+NUMBER+"?text="+encodeURIComponent(txt);
+}
+
+// الحجز: يُرسل لواتساب المطعم
+function gChg(d){guests=Math.max(1,Math.min(30,guests+d));$("gN").textContent=guests}
+function sendBook(){
+  const n=$("bName").value.trim(),p=$("bPhone").value,d=$("bDate").value,h=$("bTime").value,m=$("bMsg");
+  if(!n||!d||!h){m.textContent=t("fill");return}
+  if(!okPhone(p)){m.textContent=t("bad");return}
+  const txt="حجز طاولة جديد 🪑\nالاسم: "+n+"\nالهاتف: "+p+"\nالتاريخ: "+d+"\nالساعة: "+h+"\nعدد الأشخاص: "+guests+($("bNotes").value.trim()?"\nملاحظات: "+$("bNotes").value.trim():"");
+  location.href="https://wa.me/"+NUMBER+"?text="+encodeURIComponent(txt);
+}
+
+$("waBtn").href="https://wa.me/"+NUMBER;
+$("callBtn").href="tel:+"+NUMBER;
+$("bDate").min=new Date().toISOString().slice(0,10);
+render();
+</script>
+</body>
+</html>
